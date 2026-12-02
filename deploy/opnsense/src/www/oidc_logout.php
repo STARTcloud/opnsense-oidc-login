@@ -26,12 +26,12 @@ try {
         try {
             $client->revoke($document, (string)($entry['access_token'] ?? ''));
         } catch (\Throwable $error) {
-            auth_log(sprintf("Web GUI OIDC token revocation error from %s: %s", $_SERVER['REMOTE_ADDR'], $error->getMessage()));
+            auth_log(sprintf("Web GUI OIDC token revocation error: %s, from %s", $error->getMessage(), $_SERVER['REMOTE_ADDR']));
         }
         $target = $client->endSessionUrl($document, (string)($entry['id_token'] ?? '')) ?? '/';
     }
 } catch (\Throwable $error) {
-    auth_log(sprintf("Web GUI OIDC sign-out error from %s: %s", $_SERVER['REMOTE_ADDR'], $error->getMessage()));
+    auth_log(sprintf("Web GUI OIDC sign-out error: %s, from %s", $error->getMessage(), $_SERVER['REMOTE_ADDR']));
 }
 header('Location: ' . $target);
 exit;
