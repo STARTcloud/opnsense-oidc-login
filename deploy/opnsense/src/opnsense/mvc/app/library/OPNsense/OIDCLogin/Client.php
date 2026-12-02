@@ -262,7 +262,7 @@ class Client
         }
         $algorithm = (string)($header['alg'] ?? '');
         if (!isset(self::ALGORITHMS[$algorithm])) {
-            throw new \RuntimeException('token signed with unsupported algorithm ' . preg_replace('/[^A-Za-z0-9]/', '', $algorithm));
+            throw new \RuntimeException('token signed with an unsupported algorithm');
         }
         $signature = $this->decode($parts[2]);
         foreach ($this->keys($document) as $key) {

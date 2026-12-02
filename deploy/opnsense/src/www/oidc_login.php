@@ -26,7 +26,7 @@ try {
     session_write_close();
     header('Location: ' . $client->authorizationUrl($document, $state, $nonce, $verifier));
 } catch (\Throwable $error) {
-    auth_log(sprintf("Web GUI OIDC sign-in error from %s: %s", $_SERVER['REMOTE_ADDR'], $error->getMessage()));
+    auth_log(sprintf("Web GUI OIDC sign-in error: %s, from %s", $error->getMessage(), $_SERVER['REMOTE_ADDR']));
     session_write_close();
     header('Location: /?oidc_error=failed');
 }
